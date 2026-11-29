@@ -3,9 +3,9 @@
 
 # --- CONFIGURATION VARIABLES ---
 SERVER_HOSTNAME="test"
-MYSQL_USER="root"
-MYSQL_DB="databasename"
-MYSQL_PASS="PASSWORD"
+# MYSQL_USER="root"
+# MYSQL_DB="databasename"
+# MYSQL_PASS="PASSWORD"
 DOMAIN="domain.com"
 DOCUMENT_ROOT="/var/www/html"
 EMAIL="hello@domain.com"
