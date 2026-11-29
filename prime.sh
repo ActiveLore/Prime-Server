@@ -83,7 +83,6 @@ ufw default allow outgoing
 
 # Critical: Allow SSH from admin IP before enabling firewall
 ufw allow from $ADMIN_IP to any port $SSH_PORT proto tcp comment 'SSH-Admin'
-ufw limit $SSH_PORT/tcp comment 'SSH-RateLimit'
 
 # Block database ports from external access
 ufw deny 6379 comment 'Block-Redis'
@@ -296,9 +295,6 @@ cat <<'EOF' > /etc/apache2/conf-available/security-headers.conf
     # Prevent clickjacking
     Header always set X-Frame-Options "SAMEORIGIN"
     
-    # XSS Protection
-    Header always set X-XSS-Protection "1; mode=block"
-    
     # Prevent MIME sniffing
     Header always set X-Content-Type-Options "nosniff"
     
@@ -355,10 +351,10 @@ echo "==========================================================================
 echo "MYSQL"
 echo "=============================================================================="
 # --- MYSQL INSTALLATION & HARDENING ---
-apt install -y mysql-server
+# apt install -y mysql-server
 
 # Wait for MySQL to be ready
-sleep 3
+# sleep 3
 
 # Secure MySQL installation (non-interactive)
 # mysql -e "DELETE FROM mysql.user WHERE User='';"
@@ -379,11 +375,11 @@ sleep 3
 # MYSQL_SCRIPT
 
 # Bind MySQL to localhost only
-sed -i 's/^bind-address.*/bind-address = 127.0.0.1/' /etc/mysql/mysql.conf.d/mysqld.cnf
-sed -i 's/^mysqlx-bind-address.*/mysqlx-bind-address = 127.0.0.1/' /etc/mysql/mysql.conf.d/mysqld.cnf
+# sed -i 's/^bind-address.*/bind-address = 127.0.0.1/' /etc/mysql/mysql.conf.d/mysqld.cnf
+# sed -i 's/^mysqlx-bind-address.*/mysqlx-bind-address = 127.0.0.1/' /etc/mysql/mysql.conf.d/mysqld.cnf
 
-systemctl restart mysql
-systemctl enable mysql
+# systemctl restart mysql
+# systemctl enable mysql
 
 echo "=============================================================================="
 echo "KERNEL HARDENING"
@@ -546,6 +542,7 @@ echo "CERTBOT"
 echo "=============================================================================="
 # Get SSL certificate
 certbot --apache -d "$DOMAIN" --non-interactive --agree-tos -m "$EMAIL" --redirect --hsts 
+certbot --apache -d "www.$DOMAIN" --non-interactive --agree-tos -m "$EMAIL" --redirect --hsts 
 
 # Enable auto-renewal
 systemctl enable certbot.timer
