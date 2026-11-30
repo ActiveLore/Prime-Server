@@ -193,9 +193,14 @@ apt install -y lynis opendkim
 apt install -y libpam-pwquality mailutils jq
 apt install -y apparmor apparmor-utils auditd ssh-audit apt-listchanges libpam-tmpdir
 
-apt install -y php8.4 php8.4-cli php8.4-common php8.4-fpm php8.4-mysql php8.4-redis php8.4-curl php8.4-mbstring php8.4-xml 
+apt install -y php8.4 php8.4-cli php8.4-common php8.4-mysql php8.4-redis php8.4-curl php8.4-mbstring php8.4-xml 
 apt install -y php8.4-zip php8.4-intl php8.4-soap php8.4-bcmath php8.4-gd php8.4-imagick imagemagick php8.4-common 
 apt install -y php8.4-ldap php8.4-pgsql php8.4-sqlite3 php8.4-xdebug php8.4-bz2
+
+apt install -y php8.4-fpm
+a2enmod proxy_fcgi setenvif
+a2enconf php8.4-fpm
+systemctl restart apache2
 
 # Needed if you are a debian developer... otherwise comment it.
 # apt install -y dput devscripts build-essential dpkg-dev debhelper
