@@ -84,10 +84,6 @@ ufw default allow outgoing
 # Critical: Allow SSH from admin IP before enabling firewall
 ufw allow from $ADMIN_IP to any port $SSH_PORT proto tcp comment 'SSH-Admin'
 
-# Block database ports from external access
-ufw deny 6379 comment 'Block-Redis'
-ufw deny 3306 comment 'Block-MySQL'
-
 # Web traffic
 ufw allow 80/tcp comment 'HTTP'
 ufw allow 443/tcp comment 'HTTPS'
