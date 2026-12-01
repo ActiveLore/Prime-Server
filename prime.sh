@@ -514,6 +514,7 @@ if [ ! -f "$APACHE_CONF" ]; then
     cat <<EOF > "$APACHE_CONF"
 <VirtualHost *:80>
     ServerName $DOMAIN
+    ServerAlias www.$DOMAIN
     DocumentRoot $DOCUMENT_ROOT
     
     <Directory $DOCUMENT_ROOT>
