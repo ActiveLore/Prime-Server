@@ -543,8 +543,7 @@ echo "==========================================================================
 echo "CERTBOT"
 echo "=============================================================================="
 # Get SSL certificate
-certbot --apache -d "$DOMAIN" --non-interactive --agree-tos -m "$EMAIL" --redirect --hsts 
-certbot --apache -d "www.$DOMAIN" --non-interactive --agree-tos -m "$EMAIL" --redirect --hsts 
+certbot --apache -d "$DOMAIN" -d "www.$DOMAIN" --non-interactive --agree-tos -m "$EMAIL" --redirect --hsts
 
 # Enable auto-renewal
 systemctl enable certbot.timer
