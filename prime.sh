@@ -8,7 +8,7 @@ SERVER_HOSTNAME="test"
 # MYSQL_PASS="PASSWORD"
 DOMAIN="domain.com"
 DOCUMENT_ROOT="/var/www/html"
-EMAIL="hello@domain.com"
+EMAIL="info@domain.com"
 SSH_PORT="22"
 ADMIN_IP="YOUR_IP_ADDRESS"
 
@@ -303,7 +303,7 @@ cat <<'EOF' > /etc/apache2/conf-available/security-headers.conf
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     
     # Content Security Policy (adjust as needed)
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;"
+    # Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:;"
     
     # Remove X-Powered-By header
     Header unset X-Powered-By
